@@ -2,11 +2,12 @@
 
 ## Visual direction
 
-Rage Royale takes place in a toy workshop. Use midnight blue walls, amber controls, and chunky painted-wood props lit from above. Keep illustrations tactile and slightly exaggerated, with a clear silhouette at phone size. The workshop should feel mischievous and playful. Damage reads as dents, loose panels, and scattered toy pieces.
+Use the supplied Clash Royale menu, match result, and type specimen as visual references. The target is the same broad arcade-fantasy feel through saturated royal blues, bright gold actions, chunky display lettering, and beveled controls. Put that treatment in Rage Royale's toy workshop, with midnight-blue walls and painted-wood props lit from above. Keep the wordmark, screen composition, icons, and playable artwork original to Rage Royale.
 
-- **Lettering.** Use the supplied specimen for its heavy shapes and strong hierarchy. Use Archivo Black for headings, the wordmark, and the `3–0` score. Use `system-ui` for controls, form fields, rival names, and status messages so names can use the browser's script fallbacks. Bundle the display font locally with its license. [Font reference](references/type-specimen.png) · [Archivo Black license](https://github.com/google/fonts/blob/main/ofl/archivoblack/OFL.txt)
+- **Lettering.** Use Archivo Black for headings, action labels, the wordmark, and the `3–0` score. Give large lettering a short, dark drop shadow to pick up the weight and depth of the supplied specimen. Use `system-ui` for form fields, rival names, and status messages so names can use the browser's script fallbacks. Bundle the display font locally with its license. [Font reference](references/type-specimen.png) · [Archivo Black license](https://github.com/google/fonts/blob/main/ofl/archivoblack/OFL.txt)
 - **Illustration.** Use the reference art's expressive poses, readable silhouettes, and directed lighting as cues for original toy rivals and props. Design a single rival at a time and keep its face readable through all damage stages. [Character art reference](references/character-art.png)
-- **Hierarchy.** Borrow the idea of a clear central focal point and a prominent action from the reference screen. On the home screen, the two mode cards do the navigation. Each mode gets one main interaction and a visible path home. [Screen reference](references/game-screen.png)
+- **Hierarchy.** Use a clear central focal point, a gold primary action, and smaller blue utility controls. On the home screen, the two mode cards do the navigation. Each mode gets one main interaction and a visible path home. [Screen reference](references/game-screen.png)
+- **Icons.** Give original pictograms simple silhouettes, broad highlights, and a dark edge that reads at small sizes. Use a workshop door for Home, a wrench for Settings, and tally marks for Stats. Pair icons with visible labels on the main controls.
 
 ## Rival designs
 
@@ -27,11 +28,15 @@ Use the card pages as references for the broad roles of an armored brawler and a
 | Surface | `#1C2B44` | Mode cards, form, and control bar |
 | Main text | `#F7F0E2` | Titles and labels on dark backgrounds |
 | Secondary text | `#BCCADD` | Supporting labels and status on dark backgrounds |
-| Primary action | `#FFBD4A` with `#201505` text | Main action in the current mode |
+| Primary gold | `#FFD66A` to `#EEA522` with `#201505` text | Gold button face, lit at the top and darker at the base |
+| Royal blue | `#1F5EC3` to `#174695` with `#F7F0E2` text | Secondary controls and the player side of the victory card |
+| Rival raspberry | `#9E3056` with `#F7F0E2` text | Rival side of the victory card |
 | Focus ring | `#8EE5DD` | Use a visible offset against a dark surface so the outline is distinct from the amber button |
 | Workshop wood | `#A86D46` | Bench and props in illustrations |
 
 Use a `4 / 8 / 12 / 16 / 24 / 32` px spacing scale, 12 px control corners, and 18 px card corners. Use a 16 px base size for fields and controls, 24 px for mode headings, and 32–48 px for the home title. Give every interactive target at least 44 × 44 CSS px. Keep the main text and form labels on solid surfaces.
+
+Use a thin top highlight, a dark outer edge, and a 4 px shaded underside to make buttons look raised. On press, move the face down 2 px and shorten the underside so the button looks pressed. Give the workbench and mode cards a blue rim around a midnight inset. Use gold for the main action and keep supporting actions blue or neutral so each screen has a clear focus.
 
 ## Screen layouts
 
