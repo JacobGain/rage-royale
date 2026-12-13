@@ -43,15 +43,10 @@ type Troop = {
   id: string
   name: string
   color: string
-  art?: Partial<Record<Variant, Sprite>>
+  art: Record<'base', Sprite> & Partial<Record<Variant, Sprite>>
 }
 
 const troops: Troop[] = [
-  { id: 'knight', name: 'Knight', color: '#ad7951' },
-  { id: 'witch', name: 'Witch', color: '#8e6ca6' },
-  { id: 'giant', name: 'Giant', color: '#cb8852' },
-  { id: 'musketeer', name: 'Musketeer', color: '#5891bb' },
-  { id: 'mini-pekka', name: 'Mini P.E.K.K.A', color: '#608c99' },
   {
     id: 'archers',
     name: 'Archers',
@@ -105,20 +100,32 @@ const troops: Troop[] = [
   },
 ]
 
+troops.sort((left, right) => left.name.localeCompare(right.name))
+
+function normalizeSearch(value: string) {
+  return value.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').trim()
+}
+
 export function Rival() {
   const [troop, setTroop] = useState(troops[0])
   const [variant, setVariant] = useState<Variant>('base')
+  const [query, setQuery] = useState('')
   const [reaction, setReaction] = useState({ count: 0, combo: 0, showHit: false })
   const [loadedHit, setLoadedHit] = useState<string>()
   const [combo, setCombo] = useState(0)
   const streak = useRef({ count: 0, lastHit: -Infinity })
   const expiry = useRef<number | undefined>(undefined)
+  const troopGrid = useRef<HTMLDivElement>(null)
   const [totals, setTotals] = useState(() => readTotals())
   const tier = comboTiers.find(({ minimum }) => reaction.combo >= minimum)
   const strength = tier ? ' strength-' + tier.className : ''
-  const sprite = troop.art?.[variant]
-  const visibleTroops = variant === 'base' ? troops : troops.filter((entry) => entry.art?.[variant])
-  const hasTarget = visibleTroops.includes(troop)
+  const sprite = troop.art[variant]
+  const availableTroops = troops.filter((entry) => entry.art[variant])
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean)
+  const visibleTroops = availableTroops.filter((entry) => {
+    const name = normalizeSearch(entry.name)
+    return terms.every((term) => name.includes(term))
+  })
   const hitFromKey = useEffectEvent(hit)
 
   useEffect(() => {
@@ -155,7 +162,7 @@ export function Rival() {
   }, [])
 
   function hit() {
-    if (!hasTarget) return false
+    if (!sprite) return false
 
     const now = performance.now()
     const next = now - streak.current.lastHit < comboWindow ? streak.current.count + 1 : 1
@@ -164,7 +171,7 @@ export function Rival() {
     setReaction((previous) => ({
       count: previous.count + 1,
       combo: next,
-      showHit: Boolean(sprite?.hit && loadedHit === sprite.hit),
+      showHit: Boolean(sprite.hit && loadedHit === sprite.hit),
     }))
     window.clearTimeout(expiry.current)
     expiry.current = window.setTimeout(() => setCombo(0), comboWindow)
@@ -199,6 +206,7 @@ export function Rival() {
                 checked={variant === key}
                 onChange={() => {
                   setVariant(key)
+                    troopGrid.current?.scrollTo(0, 0)
                   resetCombo()
                 }}
               />
@@ -206,7 +214,20 @@ export function Rival() {
             </label>
           ))}
         </div>
-        <div className="troop-grid" role="radiogroup" aria-labelledby="troop-picker-title">
+        <label className="sr-only" htmlFor="troop-search">Search troops</label>
+        <input
+          className="troop-search"
+          id="troop-search"
+          type="search"
+          placeholder="Search troops"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            troopGrid.current?.scrollTo(0, 0)
+          }}
+        />
+        <div className="troop-grid" ref={troopGrid} role="radiogroup" aria-labelledby="troop-picker-title">
           {visibleTroops.map((entry) => (
             <label className="troop-option" key={entry.id}>
               <input
@@ -224,14 +245,20 @@ export function Rival() {
             </label>
           ))}
         </div>
-        {visibleTroops.length === 0 && <p className="troop-empty">No {variantLabels[variant].toLowerCase()} troops yet.</p>}
+        {visibleTroops.length === 0 && (
+          <p className="troop-empty" aria-live="polite">
+            {availableTroops.length === 0
+              ? 'No ' + variantLabels[variant].toLowerCase() + ' troops yet.'
+              : 'No matching troops.'}
+          </p>
+        )}
       </section>
       <button
         className="target workbench"
         type="button"
-        disabled={!hasTarget}
+        disabled={!sprite}
         onClick={hit}
-        aria-label={hasTarget ? 'Hit ' + troop.name : 'No troop selected'}
+        aria-label={sprite ? 'Hit ' + troop.name : 'No troop selected'}
       >
         <span className={'arena-combo' + (combo ? strength : '')} aria-hidden="true">
           <span className="combo-label">Combo</span>
@@ -240,8 +267,8 @@ export function Rival() {
             {combo > 0 && <span key={reaction.count} className="combo-fill" style={{ animationDuration: comboWindow + 'ms' }} />}
           </span>
         </span>
-        <span key={reaction.count} className={'target-art' + (sprite ? ' has-sprite' : '') + strength + (reaction.count ? ' impact-punchy' : '') + (reaction.showHit ? ' show-hit-frame' : '')} aria-hidden="true">
-          {!hasTarget ? null : sprite ? (
+        <span key={reaction.count} className={'target-art' + strength + (reaction.count ? ' impact-punchy' : '') + (reaction.showHit ? ' show-hit-frame' : '')} aria-hidden="true">
+          {sprite && (
             <>
               <img className="idle-sprite" src={sprite.idle} alt="" draggable={false} />
               {sprite.hit && (
@@ -253,12 +280,6 @@ export function Rival() {
                   onLoad={() => setLoadedHit(sprite.hit)}
                 />
               )}
-            </>
-          ) : (
-            <>
-              <span className="target-head"><span>• •</span></span>
-              <span className="target-body" style={{ backgroundColor: troop.color }} />
-              <span className="target-post" />
             </>
           )}
         </span>

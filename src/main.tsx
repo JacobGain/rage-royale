@@ -69,7 +69,7 @@ function App() {
       </header>
       {mode ? (
         <main className="shell mode-screen">
-          <h1 className="mode-header" ref={heading} tabIndex={-1}>{mode.title}</h1>
+          <h1 className="sr-only" ref={heading} tabIndex={-1}>{mode.title}</h1>
           {mode.id === 'hit-a-troop' ? <Rival /> : <Studio input={rivalName} setInput={setRivalName} />}
         </main>
       ) : (
