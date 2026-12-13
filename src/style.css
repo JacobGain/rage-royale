@@ -369,6 +369,16 @@ button:disabled { cursor: default; opacity: .55; }
   box-shadow: inset 0 2px #ffffff55;
 }
 
+.troop-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.troop-variants .troop-option { flex: 1; }
+.troop-variants .troop-tile { min-height: 44px; padding-inline: 8px; }
+
 .name-panel label {
   font-family: var(--display);
   font-weight: 400;
@@ -402,6 +412,35 @@ button:disabled { cursor: default; opacity: .55; }
   display: block;
   width: 176px;
   height: 170px;
+}
+
+.target-art.has-sprite {
+  width: min(100%, 520px);
+}
+
+.target-art img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hit-sprite { opacity: 0; }
+.show-hit-frame .idle-sprite { animation: hide-idle-sprite 120ms steps(1, end); }
+.show-hit-frame .hit-sprite { animation: show-hit-sprite 120ms steps(1, end); }
+
+@keyframes hide-idle-sprite {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes show-hit-sprite {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 .target-art > span {
@@ -669,6 +708,7 @@ button:disabled { cursor: default; opacity: .55; }
   .stats { grid-template-columns: 1fr; }
   .stats div { text-align: start; padding: 12px; }
   .target { align-self: stretch; gap: 24px; }
+  .target-art.has-sprite { height: clamp(170px, 32dvh, 340px); }
 }
 
 .name-panel { padding: 16px; }

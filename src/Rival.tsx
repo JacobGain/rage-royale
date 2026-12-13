@@ -1,4 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import archerQueen from './art/troops/archer-queen-v4.png'
+import archerQueenHit from './art/troops/archer-queen-hit.png'
+import archerQueenEvolution from './art/troops/archer-queen-evolution-v4.png'
+import archerQueenEvolutionHit from './art/troops/archer-queen-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 
 const comboWindow = 600
@@ -12,23 +16,47 @@ const comboTiers = [
   { minimum: 4, className: 'medium' },
 ] as const
 
-const troops = [
+const variantLabels = { base: 'Base', evolution: 'Evolution', hero: 'Hero' } as const
+type Variant = keyof typeof variantLabels
+type Sprite = { idle: string; hit?: string }
+
+type Troop = {
+  id: string
+  name: string
+  color: string
+  art?: Partial<Record<Variant, Sprite>>
+}
+
+const troops: Troop[] = [
   { id: 'knight', name: 'Knight', color: '#ad7951' },
   { id: 'witch', name: 'Witch', color: '#8e6ca6' },
   { id: 'giant', name: 'Giant', color: '#cb8852' },
   { id: 'musketeer', name: 'Musketeer', color: '#5891bb' },
   { id: 'mini-pekka', name: 'Mini P.E.K.K.A', color: '#608c99' },
-] as const
+  {
+    id: 'archer-queen',
+    name: 'Archer Queen',
+    color: '#74569a',
+    art: {
+      base: { idle: archerQueen, hit: archerQueenHit },
+      evolution: { idle: archerQueenEvolution, hit: archerQueenEvolutionHit },
+    },
+  },
+]
 
 export function Rival() {
-  const [troop, setTroop] = useState<(typeof troops)[number]>(troops[0])
-  const [reaction, setReaction] = useState({ count: 0, combo: 0 })
+  const [troop, setTroop] = useState(troops[0])
+  const [variant, setVariant] = useState<Variant>('base')
+  const [reaction, setReaction] = useState({ count: 0, combo: 0, showHit: false })
+  const [loadedHit, setLoadedHit] = useState<string>()
   const [combo, setCombo] = useState(0)
   const streak = useRef({ count: 0, lastHit: -Infinity })
   const expiry = useRef<number | undefined>(undefined)
   const [totals, setTotals] = useState(() => readTotals())
   const tier = comboTiers.find(({ minimum }) => reaction.combo >= minimum)
   const strength = tier ? ' strength-' + tier.className : ''
+  const sprite = troop.art?.[variant]
+  const variants = (Object.keys(variantLabels) as Variant[]).filter((key) => troop.art?.[key])
   const hitFromKey = useEffectEvent(hit)
 
   useEffect(() => {
@@ -70,20 +98,28 @@ export function Rival() {
     const next = now - streak.current.lastHit < comboWindow ? streak.current.count + 1 : 1
     streak.current = { count: next, lastHit: now }
     setCombo(next)
-    setReaction((previous) => ({ count: previous.count + 1, combo: next }))
+    setReaction((previous) => ({
+      count: previous.count + 1,
+      combo: next,
+      showHit: Boolean(sprite?.hit && loadedHit === sprite.hit),
+    }))
     window.clearTimeout(expiry.current)
     expiry.current = window.setTimeout(() => setCombo(0), comboWindow)
     recordHit()
     setTotals(readTotals())
   }
 
-  function selectTroop(next: (typeof troops)[number]) {
-    if (next === troop) return
-    setTroop(next)
+  function resetCombo() {
     streak.current = { count: 0, lastHit: -Infinity }
     window.clearTimeout(expiry.current)
     setCombo(0)
-    setReaction({ count: 0, combo: 0 })
+    setReaction({ count: 0, combo: 0, showHit: false })
+  }
+
+  function selectTroop(next: Troop) {
+    setTroop(next)
+    setVariant('base')
+    resetCombo()
   }
 
   return (
@@ -108,6 +144,25 @@ export function Rival() {
             </label>
           ))}
         </div>
+        {variants.length > 1 && (
+          <div className="troop-variants" role="radiogroup" aria-label="Troop variant">
+            {variants.map((key) => (
+              <label className="troop-option" key={key}>
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="troop-variant"
+                  checked={variant === key}
+                  onChange={() => {
+                    setVariant(key)
+                    resetCombo()
+                  }}
+                />
+                <span className="troop-tile">{variantLabels[key]}</span>
+              </label>
+            ))}
+          </div>
+        )}
       </section>
       <button className="target workbench" type="button" onClick={hit} aria-label={'Hit ' + troop.name}>
         <span className={'arena-combo' + (combo ? strength : '')} aria-hidden="true">
@@ -117,10 +172,27 @@ export function Rival() {
             {combo > 0 && <span key={reaction.count} className="combo-fill" style={{ animationDuration: comboWindow + 'ms' }} />}
           </span>
         </span>
-        <span key={reaction.count} className={'target-art' + strength + (reaction.count ? ' impact-punchy' : '')} aria-hidden="true">
-          <span className="target-head"><span>• •</span></span>
-          <span className="target-body" style={{ backgroundColor: troop.color }} />
-          <span className="target-post" />
+        <span key={reaction.count} className={'target-art' + (sprite ? ' has-sprite' : '') + strength + (reaction.count ? ' impact-punchy' : '') + (reaction.showHit ? ' show-hit-frame' : '')} aria-hidden="true">
+          {sprite ? (
+            <>
+              <img className="idle-sprite" src={sprite.idle} alt="" draggable={false} />
+              {sprite.hit && (
+                <img
+                  className="hit-sprite"
+                  src={sprite.hit}
+                  alt=""
+                  draggable={false}
+                  onLoad={() => setLoadedHit(sprite.hit)}
+                />
+              )}
+            </>
+          ) : (
+            <>
+              <span className="target-head"><span>• •</span></span>
+              <span className="target-body" style={{ backgroundColor: troop.color }} />
+              <span className="target-post" />
+            </>
+          )}
         </span>
       </button>
       <span className="sr-only" role="status">

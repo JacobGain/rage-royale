@@ -2,7 +2,7 @@
 
 Rage Royale is a browser game in development for blowing off steam after a frustrating Clash Royale match. Tap a cartoon dummy for as long as you want or make a fictional three-crown victory image with a rival name of your choice.
 
-The React, TypeScript, and Vite app includes **Hit a Troop**, an endless training target with quick-hit combos and local hit totals, and **3 Crown Simulator**, a live 3–0 card editor with PNG export. Both modes use placeholder artwork. The dummy placeholder lives in `src/Rival.tsx` and `src/style.css`, and the shared card preview and export renderer lives in `src/victory-card.ts`.
+The React, TypeScript, and Vite app includes **Hit a Troop**, an endless training target with quick-hit combos and local hit totals, and **3 Crown Simulator**, a live 3–0 card editor with PNG export. The Archer Queen has base and evolved dummy sprites in `src/art/troops/`. The remaining troops use a placeholder defined in `src/Rival.tsx` and `src/style.css`. The shared card preview and export renderer lives in `src/victory-card.ts`.
 
 The starter troop names reference the [Clash Royale Fan Kit](https://fankit.supercell.com/clashroyale). The roster and placeholder colors live in `src/Rival.tsx`.
 
