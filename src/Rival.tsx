@@ -3,6 +3,24 @@ import archerQueen from './art/troops/archer-queen-v4.png'
 import archerQueenHit from './art/troops/archer-queen-hit.png'
 import archerQueenEvolution from './art/troops/archer-queen-evolution-v4.png'
 import archerQueenEvolutionHit from './art/troops/archer-queen-evolution-hit.png'
+import archers from './art/troops/archers.png'
+import archersHit from './art/troops/archers-hit.png'
+import archersEvolution from './art/troops/archers-evolution.png'
+import archersEvolutionHit from './art/troops/archers-evolution-hit.png'
+import babyDragon from './art/troops/baby-dragon.png'
+import babyDragonHit from './art/troops/baby-dragon-hit.png'
+import babyDragonEvolution from './art/troops/baby-dragon-evolution.png'
+import babyDragonEvolutionHit from './art/troops/baby-dragon-evolution-hit.png'
+import balloon from './art/troops/balloon.png'
+import balloonHit from './art/troops/balloon-hit.png'
+import balloonHero from './art/troops/balloon-hero.png'
+import balloonHeroHit from './art/troops/balloon-hero-hit.png'
+import bandit from './art/troops/bandit.png'
+import banditHit from './art/troops/bandit-hit.png'
+import barbarians from './art/troops/barbarians.png'
+import barbariansHit from './art/troops/barbarians-hit.png'
+import barbariansEvolution from './art/troops/barbarians-evolution.png'
+import barbariansEvolutionHit from './art/troops/barbarians-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 
 const comboWindow = 600
@@ -35,12 +53,54 @@ const troops: Troop[] = [
   { id: 'musketeer', name: 'Musketeer', color: '#5891bb' },
   { id: 'mini-pekka', name: 'Mini P.E.K.K.A', color: '#608c99' },
   {
+    id: 'archers',
+    name: 'Archers',
+    color: '#ce5287',
+    art: {
+      base: { idle: archers, hit: archersHit },
+      evolution: { idle: archersEvolution, hit: archersEvolutionHit },
+    },
+  },
+  {
     id: 'archer-queen',
     name: 'Archer Queen',
     color: '#74569a',
     art: {
       base: { idle: archerQueen, hit: archerQueenHit },
       evolution: { idle: archerQueenEvolution, hit: archerQueenEvolutionHit },
+    },
+  },
+  {
+    id: 'baby-dragon',
+    name: 'Baby Dragon',
+    color: '#68a449',
+    art: {
+      base: { idle: babyDragon, hit: babyDragonHit },
+      evolution: { idle: babyDragonEvolution, hit: babyDragonEvolutionHit },
+    },
+  },
+  {
+    id: 'balloon',
+    name: 'Balloon',
+    color: '#bf5252',
+    art: {
+      base: { idle: balloon, hit: balloonHit },
+      hero: { idle: balloonHero, hit: balloonHeroHit },
+    },
+  },
+  {
+    id: 'bandit',
+    name: 'Bandit',
+    color: '#43654c',
+    art: { base: { idle: bandit, hit: banditHit } },
+  },
+  {
+    id: 'barbarians',
+    name: 'Barbarians',
+    color: '#d8a441',
+    art: {
+      base: { idle: barbarians, hit: barbariansHit },
+      evolution: { idle: barbariansEvolution, hit: barbariansEvolutionHit },
     },
   },
 ]
