@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/archivo-black/latin-400.css'
 import { Rival } from './Rival'
+import { Studio } from './Studio'
 import './style.css'
 
 const modes = [
@@ -28,6 +29,7 @@ function currentMode() {
 
 function App() {
   const [mode, setMode] = useState(currentMode)
+  const [rivalName, setRivalName] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const previousMode = useRef(mode)
 
@@ -56,7 +58,7 @@ function App() {
             Home
           </a>
         </header>
-        {mode.id === 'hit-a-troop' && <Rival />}
+        {mode.id === 'hit-a-troop' ? <Rival /> : <Studio input={rivalName} setInput={setRivalName} />}
       </main>
     )
   }
