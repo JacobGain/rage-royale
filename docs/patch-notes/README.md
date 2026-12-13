@@ -1,0 +1,11 @@
+# Patch notes
+
+## Unreleased
+
+- Selected Tap a Rival and Three-Crown Studio for the first playable release.
+- Added the web MVP plan, mode designs, and privacy draft.
+- Added the Studio's 3–0 design reference and scoped custom player names for a later release.
+- Proposed React, TypeScript, and Vite for the web app and added mobile performance checks to the release plan.
+- Planned continuous tapping, configurable hit effects, and daily, weekly, and lifetime local hit totals.
+
+For each playable release, create a file named for the version, such as `0.1.0.md`, and link it here. Note changes that affect players, such as new modes, gameplay adjustments, or fixes to image export.
