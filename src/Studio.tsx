@@ -100,7 +100,7 @@ export function Studio({ input, setInput }: { input: string; setInput: (value: s
         <button type="submit" className="bevel gold-button" disabled={!name || !fits || !fontSettled || !previewAvailable || saving}>
           {saving ? 'Saving…' : 'Save PNG'}
         </button>
-        <button type="button" className="bevel home-link" disabled={!input || saving} onClick={reset}>Reset</button>
+        <button type="button" className="bevel blue-button" disabled={!input || saving} onClick={reset}>Reset</button>
         <p className="error" role="status">{previewAvailable ? error : 'This browser couldn’t create the card preview.'}</p>
       </div>
     </form>

@@ -48,43 +48,50 @@ function App() {
     }
   }, [mode])
 
-  if (mode) {
-    return (
-      <main className="shell mode-screen">
-        <header className="mode-header">
-          <h1 ref={heading} tabIndex={-1}>{mode.title}</h1>
-          <a className="home-link bevel" href="#home">
-            <span className="door" aria-hidden="true" />
-            Home
-          </a>
-        </header>
-        {mode.id === 'hit-a-troop' ? <Rival /> : <Studio input={rivalName} setInput={setRivalName} />}
-      </main>
-    )
-  }
-
   return (
-    <main className="shell">
-      <header className="masthead">
-        <h1 className="wordmark" ref={heading} tabIndex={-1}>
-          <span>Rage</span> <span>Royale</span>
-        </h1>
+    <>
+      <header className="app-banner">
+        <a className="wordmark" href="#home" aria-current={mode ? undefined : 'page'}>
+          Rage <span>Royale</span>
+        </a>
+        <nav className="banner-nav" aria-label="Main navigation">
+          {modes.map((entry) => (
+            <a
+              key={entry.id}
+              href={'#' + entry.id}
+              className="bevel blue-button"
+              aria-current={mode === entry ? 'page' : undefined}
+            >
+              {entry.title}
+            </a>
+          ))}
+        </nav>
       </header>
-      <nav className="mode-grid" aria-label="Game modes">
-        {modes.map((entry) => (
-          <a className="mode-card" key={entry.id} href={'#' + entry.id}>
-            <div className="mode-art" aria-hidden="true">
-              <span className={'mode-emblem emblem-' + entry.icon} />
-            </div>
-            <div className="mode-copy">
-              <h2>{entry.title}</h2>
-              <p>{entry.description}</p>
-              <span className="card-arrow bevel" aria-hidden="true"><i /></span>
-            </div>
-          </a>
-        ))}
-      </nav>
-    </main>
+      {mode ? (
+        <main className="shell mode-screen">
+          <h1 className="mode-header" ref={heading} tabIndex={-1}>{mode.title}</h1>
+          {mode.id === 'hit-a-troop' ? <Rival /> : <Studio input={rivalName} setInput={setRivalName} />}
+        </main>
+      ) : (
+        <main className="shell">
+          <h1 className="sr-only" ref={heading} tabIndex={-1}>Game modes</h1>
+          <nav className="mode-grid" aria-label="Game modes">
+            {modes.map((entry) => (
+              <a className="mode-card" key={entry.id} href={'#' + entry.id}>
+                <div className="mode-art" aria-hidden="true">
+                  <span className={'mode-emblem emblem-' + entry.icon} />
+                </div>
+                <div className="mode-copy">
+                  <h2>{entry.title}</h2>
+                  <p>{entry.description}</p>
+                  <span className="card-arrow bevel" aria-hidden="true"><i /></span>
+                </div>
+              </a>
+            ))}
+          </nav>
+        </main>
+      )}
+    </>
   )
 }
 
