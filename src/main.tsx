@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/archivo-black/latin-400.css'
+import { Rival } from './Rival'
 import './style.css'
 
 const modes = [
@@ -55,6 +56,7 @@ function App() {
             Home
           </a>
         </header>
+        {mode.id === 'hit-a-troop' && <Rival />}
       </main>
     )
   }
