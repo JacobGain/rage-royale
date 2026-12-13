@@ -2,7 +2,7 @@
 
 ## Tap a Rival
 
-The player takes out their frustration on an original cartoon training dummy. Prototype the scarecrow knight first with four visible stages and a single big finish. It's a straw practice target wearing a patchwork tin breastplate, a crooked bucket helmet, and a painted grin. Hits dent the tin and loosen the straw before the dummy collapses into a pile of toy parts.
+The player takes out their frustration on an original cartoon training dummy. Prototype the scarecrow knight first with four visible stages and a single big finish. It's a straw practice target wearing a patchwork tin breastplate, a crooked bucket helmet, and a painted grin. Hits dent the tin and loosen the straw before the dummy collapses into a pile of toy parts. The [rival designs](ui-guidelines.md#rival-designs) include a Workshop Witch concept for later.
 
 1. Open the mode and start tapping or clicking the dummy. Keyboard activation works too.
 2. Adjust the hit effects at any time. **Gentle** emphasizes pose changes. **Punchy** adds a brief recoil and larger particles. Offer a dummy selector once there is more than one design.

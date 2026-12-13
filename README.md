@@ -6,6 +6,7 @@ The first release will run locally in the browser. React, TypeScript, and Vite a
 
 - [Web MVP plan](docs/plans/web-mvp.md) covers scope, architecture, and milestones.
 - [Game modes](docs/plans/game-modes.md) describes the gameplay and image editor.
+- [UI guidelines](docs/plans/ui-guidelines.md) defines the toy workshop art direction, typography, screen layouts, and controls.
 - [Privacy draft](docs/privacy.md) records the intended data handling for the web MVP.
 - [Patch notes](docs/patch-notes/README.md) tracks changes by release.
 - [Studio templates](assets/templates/README.md) links to the supplied 3–0 screenshot and describes the artwork to build for the editor.

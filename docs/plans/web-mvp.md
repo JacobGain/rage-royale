@@ -30,7 +30,7 @@ The first release has no accounts, multiplayer, Clash Royale account lookup, ana
 
 | Milestone | Work | Ready when |
 | --- | --- | --- |
-| 1. App shell | Set up the static app and add the home screen and mode navigation. | Both modes open and return home on desktop and a narrow phone viewport. Navigation is usable by keyboard. |
+| 1. App shell | Set up the static app and add the home screen and mode navigation using the [UI guidelines](ui-guidelines.md). | Both modes open and return home on desktop and a narrow phone viewport. Navigation is usable by keyboard. |
 | 2. Tap a Rival | Prototype one dummy, continuous tapping, configurable effects, and local hit totals. | Mouse, touch, and keyboard can keep hitting after the dummy breaks. Reduced-motion mode shows damage stages. Hit totals persist on reload and the daily and weekly periods roll over locally. |
 | 3. Three-Crown Studio | Build the rival name field, 3–0 card preview, and PNG export. Reserve a player-name area displaying `You`. | Preview and export match. Editing the rival name updates the zero-crown side. Empty, long, and non-Latin names have defined behavior. The output saves on desktop and a phone browser. |
 | 4. Release check | Exercise the two modes in recent Chrome and Safari, including at least one phone browser. Measure the initial download, tap-to-feedback time, and PNG export time on the phone. Check privacy copy against the build and update patch notes. | Both core loops work. Rapid taps register, the preview stays responsive when typing, and the baseline timings are recorded. Browser request inspection shows that names and image data stay on-device during editing and export. |
