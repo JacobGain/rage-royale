@@ -370,14 +370,14 @@ button:disabled { cursor: default; opacity: .55; }
 }
 
 .troop-variants {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 6px;
-  margin-top: 12px;
+  margin-bottom: 12px;
 }
 
-.troop-variants .troop-option { flex: 1; }
-.troop-variants .troop-tile { min-height: 44px; padding-inline: 8px; }
+.troop-variants .troop-tile { min-height: 44px; padding-inline: 2px; font-size: .75rem; }
+.troop-empty { margin: 0; color: var(--muted); }
 
 .name-panel label {
   font-family: var(--display);
@@ -405,7 +405,8 @@ button:disabled { cursor: default; opacity: .55; }
   -webkit-user-select: none;
 }
 
-.target:hover { border-color: var(--gold); }
+.target:hover:not(:disabled) { border-color: var(--gold); }
+.target:disabled { opacity: 1; }
 
 .target-art {
   position: relative;
