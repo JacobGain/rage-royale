@@ -1,18 +1,16 @@
 # Game modes
 
-## Tap a Rival
+## Hit a Troop
 
-The player takes out their frustration on an original cartoon training dummy. Prototype the scarecrow knight first with four visible stages and a single big finish. It's a straw practice target wearing a patchwork tin breastplate, a crooked bucket helmet, and a painted grin. Hits dent the tin and loosen the straw before the dummy collapses into a pile of toy parts. The [rival designs](ui-guidelines.md#rival-designs) include a Workshop Witch concept for later.
+Pick a troop and tap, click, or press keys to hit its training dummy. Play continues for as long as the player wants. The dummy returns to idle after each hit.
 
-1. Open the mode and start tapping or clicking the dummy. Keyboard activation works too.
-2. Adjust the hit effects at any time. **Gentle** emphasizes pose changes. **Punchy** adds a brief recoil and larger particles. Offer a dummy selector once there is more than one design.
-3. Keep tapping as long as you like. Each hit gets immediate visual feedback, and the dummy eventually breaks into cartoon pieces. The next activation brings in a fresh dummy and lands the first hit. The player can leave whenever they like.
+1. The troop picker opens on **Base**. **Evolution** and **Hero** filter the alphabetical troop grid to available variants. The search field narrows that list as you type while leaving the selected target in the arena. Keep the current troop when switching to an available variant. An unavailable variant leaves the arena empty and does not count hits.
+2. Chain hits less than 600 ms apart to build a combo. The arena shows the combo and its timing bar, with stronger feedback at each milestone through 256×.
+3. Where hit art is available, the arena shows a brief hit frame during recoil and then returns to idle. With reduced motion enabled, the pose and counter provide the feedback. [Troop art guide](troop-art-guide.md)
 
-Start tuning around eight hits per dummy. Play has no time limit, levels, score, or unlocks. Make the dummy a large focusable control with a visible damage indicator. The system's reduced-motion preference takes priority over the chosen effect style. Sound effects are optional polish and should have a mute control if added.
+The stats panel shows **Today**, **This week**, and **Lifetime**. Each successful activation counts once. The totals are personal records.
 
-Show **Today**, **This week**, and **Lifetime** hit totals in a collapsible **Stats** panel. Count each activation that lands a hit once, including the activation that brings in a fresh dummy. Treat the totals as personal records with no goals or rewards attached.
-
-## Three-Crown Studio
+## 3 Crown Simulator
 
 The player types a rival name into a fictional 3–0 victory card, previews the card, and saves it as an image. The supplied [victory screenshot](references/three-crown-result.png) establishes the result and the two name roles for an original Rage Royale card.
 
@@ -33,6 +31,6 @@ Give each name its own text area in the [original template](../../assets/templat
 | --- | --- |
 | Tower Tumble | Knock apart a stack of original toy towers by choosing where to tap. |
 | Emote Pop | Pop a screenful of original cartoon reaction bubbles at your own pace. |
-| Victory Encore | Pick a celebratory effect to play over your finished Three-Crown Studio card. |
+| Victory Encore | Pick a celebratory effect to play over your finished 3 Crown Simulator card. |
 
 Try additional modes only after the first two core loops are playable. Tower Tumble adds a choice about where to hit, Emote Pop is the simplest drop-in activity, and Victory Encore extends the image editor.

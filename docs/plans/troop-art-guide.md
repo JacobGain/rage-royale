@@ -1,0 +1,50 @@
+# Troop art guide
+
+Make one troop at a time using the references supplied for that troop. The shipped Archer Queen is the visual benchmark for the roster. Review each troop’s idle art before making its hit frames.
+
+## Reference order
+
+1. **Rendering and construction.** Match the approved Archer Queen’s chunky toy proportions, smooth finishes, and readable face. The supplied Princess training dummy and the straw target at the front of the Princess workshop scene are the main references for how to build and light the toy.
+2. **Troop details.** Use the supplied Base, Evolution, and Hero references to identify the costume colors, headgear, silhouette, and signature props for each available variant. Write down which details belong to which variant before generating art. The [Clash Royale Fan Kit](https://fankit.supercell.com/clashroyale) is the reference catalog.
+3. **Hit pose.** Use the approved idle sprite for that exact variant as the image to edit. Keep the source frame alongside the new frame so reviewers can compare them directly.
+
+Create original Rage Royale dummies from these cues. Parts of the reference renders stay out of the playable artwork.
+
+## Approved benchmark
+
+| Variant | Idle sprite | Hit sprite | Details to match |
+| --- | --- | --- | --- |
+| Archer Queen, Base | [Idle](../../src/art/troops/archer-queen-v4.png) | [Hit](../../src/art/troops/archer-queen-hit.png) | Plain gold crown, purple carved hair, emerald cloak, quiver, tied-on bow, and a painted bullseye. She raises one arm, drops the bow arm, squints, and opens her mouth. |
+| Archer Queen, Evolution | [Idle](../../src/art/troops/archer-queen-evolution-v4.png) | [Hit](../../src/art/troops/archer-queen-evolution-hit.png) | Jeweled crown, purple-and-green cloak, and two smaller scouts in purple hoods. One scout lifts her bow and looks surprised. The other lowers her bow and grimaces. |
+
+## Roster pairs
+
+The supplied troop renders guide variant colors, props, and the number of figures. Archers appear in pairs, Baby Dragon is solo, and Balloon carries a pilot in both variants, with a separate trooper in Hero.
+
+| Variant | Idle sprite | Hit sprite | Details to match |
+| --- | --- | --- | --- |
+| Archers, Base | [Idle](../../src/art/troops/archers.png) | [Hit](../../src/art/troops/archers-hit.png) | Pink carved hair, leaf-green cloaks, wooden bows, and pink fletching. The left archer drops her bow arm and squints. The right raises hers and goes wide-eyed. |
+| Archers, Evolution | [Idle](../../src/art/troops/archers-evolution.png) | [Hit](../../src/art/troops/archers-evolution-hit.png) | Purple tunics and bows, blue cloaks with gold trim, and violet fletching. The left archer raises her bow in surprise. The right drops hers and grimaces. |
+| Baby Dragon, Base | [Idle](../../src/art/troops/baby-dragon.png) | [Hit](../../src/art/troops/baby-dragon-hit.png) | Green painted wood, turquoise canvas wings, four turquoise feet, and a curled tail. The wings and front legs flail while both eyes squeeze shut. |
+| Baby Dragon, Evolution | [Idle](../../src/art/troops/baby-dragon-evolution.png) | [Hit](../../src/art/troops/baby-dragon-evolution-hit.png) | Violet wings and crest, cobalt feet, and gold hinges. One eye squeezes shut while the front legs and wings kick in opposite directions. |
+| Balloon, Base | [Idle](../../src/art/troops/balloon.png) | [Hit](../../src/art/troops/balloon-hit.png) | Red patchwork envelope, rope rigging, and a skeleton pilot in the wooden basket. On hit the pilot raises a hand and squeezes its eyes shut. |
+| Balloon, Hero | [Idle](../../src/art/troops/balloon-hero.png) | [Hit](../../src/art/troops/balloon-hero-hit.png) | Blue-and-cream envelope, gold trim, a goggled skeleton pilot in the basket, and a separate caped skeleton trooper. The pilot flinches while the trooper grimaces and throws up its free hand. |
+| Bandit, Base | [Idle](../../src/art/troops/bandit.png) | [Hit](../../src/art/troops/bandit-hit.png) | Dark green hood and robes, white carved fringe, black eye mask, and a chunky wooden baton. On hit one eye squints, the free arm lifts, and the baton arm drops. |
+| Barbarians, Base | [Idle](../../src/art/troops/barbarians.png) | [Hit](../../src/art/troops/barbarians-hit.png) | Five blond, mustached dummies with distinct faces, brown waist wraps and cuffs, red belts with gray buckles, and plain silver-gray practice blades with simple brass guards. Their foreheads are bare. |
+| Barbarians, Evolution | [Idle](../../src/art/troops/barbarians-evolution.png) | [Hit](../../src/art/troops/barbarians-evolution-hit.png) | The same five dummies wear jeweled purple headbands, purple shoulder straps, wraps and gold-studded cuffs, and blue belts with gold buckles. The blades are broader and cooler blue-silver, with chunkier gold guards. |
+
+## Sculpt and render
+
+- Build a stylized 3D training toy with an oversized carved head, a large painted expression, a short mounting peg, and clearly joined wooden and stuffed parts. Use rope wraps, straw bundles, and oversized stitches where the design needs them.
+- Favor broad silhouettes, rounded bevels, and large blocks of color. Use smooth matte-to-satin toy finishes, soft directional light, broad highlights, and sparse woodgrain. Keep faces and identifying props readable at phone size.
+- Translate each troop’s identifiers into toy parts. A crown can be a painted wooden piece, armor can be a padded or carved shell, and a signature weapon can be a prop tied to the dummy. Use visible practice targets where they suit the design.
+- Keep the sprite isolated on a transparent canvas. Include the entire silhouette, with room for flailing arms and props. Use a wider composition when a variant includes companions. Keep the edges clean and the transparent gaps between figures open.
+
+## Deliver a pair per variant
+
+1. Generate the idle sprite using the approved render style and the supplied troop references. Check the variant’s colors, clothing, props, and companion count against the brief.
+2. Duplicate the approved idle sprite and edit the arms and painted expression to make the hit pose. Keep the canvas dimensions, camera, body position, mounting peg, lighting, costume, and headgear aligned. With companions, give each a readable reaction of its own. The game supplies bounce, recoil, and particles.
+3. Export both frames with real alpha transparency as PNGs. Compare them at full resolution and in the arena at 320 and 390 CSS px and on desktop. Check that the silhouette and face read against the blue arena, both frames fit, and the switch feels like a quick pose change. Tap repeatedly to verify the frame returns to idle and the existing combo and input behavior work. With reduced motion enabled, the discrete pose swap still provides feedback.
+4. Put approved assets in [`src/art/troops/`](../../src/art/troops/), with the troop and variant in the filename and `-hit` on the reaction frame. Register the pair in the troop’s `art` record in [`Rival.tsx`](../../src/Rival.tsx). Base is the default filter. Evolution and Hero list only troops with artwork for those variants. An unavailable variant leaves the arena empty until a troop is selected or the player switches back.
+
+For each new troop, record the supplied reference source, the identifiers for each variant, and the intended arm and facial changes for the hit frame. Use the same format as the Archer Queen table when adding approved pairs.
