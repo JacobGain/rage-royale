@@ -57,6 +57,14 @@ import darkPrince from './art/troops/dark-prince.png'
 import darkPrinceHit from './art/troops/dark-prince-hit.png'
 import darkPrinceHero from './art/troops/dark-prince-hero.png'
 import darkPrinceHeroHit from './art/troops/dark-prince-hero-hit.png'
+import dartGoblin from './art/troops/dart-goblin.png'
+import dartGoblinHit from './art/troops/dart-goblin-hit.png'
+import dartGoblinEvolution from './art/troops/dart-goblin-evolution.png'
+import dartGoblinEvolutionHit from './art/troops/dart-goblin-evolution-hit.png'
+import electroDragon from './art/troops/electro-dragon.png'
+import electroDragonHit from './art/troops/electro-dragon-hit.png'
+import electroDragonEvolution from './art/troops/electro-dragon-evolution.png'
+import electroDragonEvolutionHit from './art/troops/electro-dragon-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -239,6 +247,26 @@ const troops: Troop[] = [
     art: {
       base: { idle: darkPrince, hit: darkPrinceHit },
       hero: { idle: darkPrinceHero, hit: darkPrinceHeroHit },
+    },
+  },
+  {
+    id: 'dart-goblin',
+    name: 'Dart Goblin',
+    color: '#64943c',
+    elixir: 3,
+    art: {
+      base: { idle: dartGoblin, hit: dartGoblinHit },
+      evolution: { idle: dartGoblinEvolution, hit: dartGoblinEvolutionHit },
+    },
+  },
+  {
+    id: 'electro-dragon',
+    name: 'Electro Dragon',
+    color: '#357ecb',
+    elixir: 5,
+    art: {
+      base: { idle: electroDragon, hit: electroDragonHit },
+      evolution: { idle: electroDragonEvolution, hit: electroDragonEvolutionHit },
     },
   },
 ]
