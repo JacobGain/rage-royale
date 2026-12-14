@@ -43,12 +43,20 @@ import bomber from './art/troops/bomber.png'
 import bomberHit from './art/troops/bomber-hit.png'
 import bomberEvolution from './art/troops/bomber-evolution.png'
 import bomberEvolutionHit from './art/troops/bomber-evolution-hit.png'
+import bowler from './art/troops/bowler.png'
+import bowlerHit from './art/troops/bowler-hit.png'
+import bowlerHero from './art/troops/bowler-hero.png'
+import bowlerHeroHit from './art/troops/bowler-hero-hit.png'
 import cannon from './art/troops/cannon.png'
 import cannonHit from './art/troops/cannon-hit.png'
 import cannonEvolution from './art/troops/cannon-evolution.png'
 import cannonEvolutionHit from './art/troops/cannon-evolution-hit.png'
 import cannonCart from './art/troops/cannon-cart.png'
 import cannonCartHit from './art/troops/cannon-cart-hit.png'
+import darkPrince from './art/troops/dark-prince.png'
+import darkPrinceHit from './art/troops/dark-prince-hit.png'
+import darkPrinceHero from './art/troops/dark-prince-hero.png'
+import darkPrinceHeroHit from './art/troops/dark-prince-hero-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -197,6 +205,16 @@ const troops: Troop[] = [
     },
   },
   {
+    id: 'bowler',
+    name: 'Bowler',
+    color: '#6c59b4',
+    elixir: 5,
+    art: {
+      base: { idle: bowler, hit: bowlerHit },
+      hero: { idle: bowlerHero, hit: bowlerHeroHit },
+    },
+  },
+  {
     id: 'cannon',
     name: 'Cannon',
     color: '#586895',
@@ -212,6 +230,16 @@ const troops: Troop[] = [
     color: '#9a683e',
     elixir: 5,
     art: { base: { idle: cannonCart, hit: cannonCartHit } },
+  },
+  {
+    id: 'dark-prince',
+    name: 'Dark Prince',
+    color: '#505d7a',
+    elixir: 4,
+    art: {
+      base: { idle: darkPrince, hit: darkPrinceHit },
+      hero: { idle: darkPrinceHero, hit: darkPrinceHeroHit },
+    },
   },
 ]
 
