@@ -37,6 +37,12 @@ import battleRam from './art/troops/battle-ram.png'
 import battleRamHit from './art/troops/battle-ram-hit.png'
 import battleRamEvolution from './art/troops/battle-ram-evolution.png'
 import battleRamEvolutionHit from './art/troops/battle-ram-evolution-hit.png'
+import bombTower from './art/troops/bomb-tower.png'
+import bombTowerHit from './art/troops/bomb-tower-hit.png'
+import bomber from './art/troops/bomber.png'
+import bomberHit from './art/troops/bomber-hit.png'
+import bomberEvolution from './art/troops/bomber-evolution.png'
+import bomberEvolutionHit from './art/troops/bomber-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -165,6 +171,23 @@ const troops: Troop[] = [
     art: {
       base: { idle: battleRam, hit: battleRamHit },
       evolution: { idle: battleRamEvolution, hit: battleRamEvolutionHit },
+    },
+  },
+  {
+    id: 'bomb-tower',
+    name: 'Bomb Tower',
+    color: '#4b7db5',
+    elixir: 4,
+    art: { base: { idle: bombTower, hit: bombTowerHit } },
+  },
+  {
+    id: 'bomber',
+    name: 'Bomber',
+    color: '#5264a7',
+    elixir: 2,
+    art: {
+      base: { idle: bomber, hit: bomberHit },
+      evolution: { idle: bomberEvolution, hit: bomberEvolutionHit },
     },
   },
 ]
