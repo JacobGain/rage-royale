@@ -17,10 +17,22 @@ import balloonHero from './art/troops/balloon-hero.png'
 import balloonHeroHit from './art/troops/balloon-hero-hit.png'
 import bandit from './art/troops/bandit.png'
 import banditHit from './art/troops/bandit-hit.png'
+import barbarianBarrel from './art/troops/barbarian-barrel.png'
+import barbarianBarrelHit from './art/troops/barbarian-barrel-hit.png'
+import barbarianBarrelHero from './art/troops/barbarian-barrel-hero.png'
+import barbarianBarrelHeroHit from './art/troops/barbarian-barrel-hero-hit.png'
+import barbarianHut from './art/troops/barbarian-hut.png'
+import barbarianHutHit from './art/troops/barbarian-hut-hit.png'
 import barbarians from './art/troops/barbarians.png'
 import barbariansHit from './art/troops/barbarians-hit.png'
 import barbariansEvolution from './art/troops/barbarians-evolution.png'
 import barbariansEvolutionHit from './art/troops/barbarians-evolution-hit.png'
+import bats from './art/troops/bats.png'
+import batsHit from './art/troops/bats-hit.png'
+import batsEvolution from './art/troops/bats-evolution.png'
+import batsEvolutionHit from './art/troops/bats-evolution-hit.png'
+import battleHealer from './art/troops/battle-healer.png'
+import battleHealerHit from './art/troops/battle-healer-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -98,6 +110,23 @@ const troops: Troop[] = [
     art: { base: { idle: bandit, hit: banditHit } },
   },
   {
+    id: 'barbarian-barrel',
+    name: 'Barbarian Barrel',
+    color: '#98653c',
+    elixir: 2,
+    art: {
+      base: { idle: barbarianBarrel, hit: barbarianBarrelHit },
+      hero: { idle: barbarianBarrelHero, hit: barbarianBarrelHeroHit },
+    },
+  },
+  {
+    id: 'barbarian-hut',
+    name: 'Barbarian Hut',
+    color: '#517db3',
+    elixir: 6,
+    art: { base: { idle: barbarianHut, hit: barbarianHutHit } },
+  },
+  {
     id: 'barbarians',
     name: 'Barbarians',
     color: '#d8a441',
@@ -106,6 +135,23 @@ const troops: Troop[] = [
       base: { idle: barbarians, hit: barbariansHit },
       evolution: { idle: barbariansEvolution, hit: barbariansEvolutionHit },
     },
+  },
+  {
+    id: 'bats',
+    name: 'Bats',
+    color: '#725c9c',
+    elixir: 2,
+    art: {
+      base: { idle: bats, hit: batsHit },
+      evolution: { idle: batsEvolution, hit: batsEvolutionHit },
+    },
+  },
+  {
+    id: 'battle-healer',
+    name: 'Battle Healer',
+    color: '#d8a64e',
+    elixir: 4,
+    art: { base: { idle: battleHealer, hit: battleHealerHit } },
   },
 ]
 
