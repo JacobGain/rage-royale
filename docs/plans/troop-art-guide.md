@@ -38,6 +38,8 @@ The supplied troop renders guide variant colors, props, and the number of figure
 | Bats, Base | [Idle](../../src/art/troops/bats.png) | [Hit](../../src/art/troops/bats-hit.png) | Six indigo wooden bats with aqua eyes and rose-pink hinged canvas wings. On hit, the six change expression and flail their wings. |
 | Bats, Evolution | [Idle](../../src/art/troops/bats-evolution.png) | [Hit](../../src/art/troops/bats-evolution-hit.png) | The same array of six bats with plum bodies, bright magenta wing panels, and pink eyes. Preserve their targets, pegs, and toy construction. |
 | Battle Healer, Base | [Idle](../../src/art/troops/battle-healer.png) | [Hit](../../src/art/troops/battle-healer-hit.png) | One wooden dummy with ivory feather wings, a gold halo and breastplate, silver scale mail, a blue belt, and a blunt practice sword. The hit frame raises the free hand and replaces the stitched smile with a startled wince. |
+| Battle Ram, Base | [Idle](../../src/art/troops/battle-ram.png) | [Hit](../../src/art/troops/battle-ram-hit.png) | From the supplied Base renders. Two blond wooden dummies in brown wraps and red belts carry a chestnut log with an octagonal steel cap, hoops, and rings. On hit the left carrier tucks its elbow and grimaces. The right carrier flares its elbow and goes wide-eyed. |
+| Battle Ram, Evolution | [Idle](../../src/art/troops/battle-ram-evolution.png) | [Hit](../../src/art/troops/battle-ram-evolution-hit.png) | From the supplied Evolution renders. Two dummies in jeweled purple headbands, gold-studded cuffs, and blue belts carry a riveted steel ram with violet panels and a horned head. On hit the left carrier startles while the right winces, with both still gripping the ram. |
 
 ## Sculpt and render
 

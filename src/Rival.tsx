@@ -33,6 +33,10 @@ import batsEvolution from './art/troops/bats-evolution.png'
 import batsEvolutionHit from './art/troops/bats-evolution-hit.png'
 import battleHealer from './art/troops/battle-healer.png'
 import battleHealerHit from './art/troops/battle-healer-hit.png'
+import battleRam from './art/troops/battle-ram.png'
+import battleRamHit from './art/troops/battle-ram-hit.png'
+import battleRamEvolution from './art/troops/battle-ram-evolution.png'
+import battleRamEvolutionHit from './art/troops/battle-ram-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -152,6 +156,16 @@ const troops: Troop[] = [
     color: '#d8a64e',
     elixir: 4,
     art: { base: { idle: battleHealer, hit: battleHealerHit } },
+  },
+  {
+    id: 'battle-ram',
+    name: 'Battle Ram',
+    color: '#926343',
+    elixir: 4,
+    art: {
+      base: { idle: battleRam, hit: battleRamHit },
+      evolution: { idle: battleRamEvolution, hit: battleRamEvolutionHit },
+    },
   },
 ]
 
