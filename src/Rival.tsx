@@ -43,6 +43,12 @@ import bomber from './art/troops/bomber.png'
 import bomberHit from './art/troops/bomber-hit.png'
 import bomberEvolution from './art/troops/bomber-evolution.png'
 import bomberEvolutionHit from './art/troops/bomber-evolution-hit.png'
+import cannon from './art/troops/cannon.png'
+import cannonHit from './art/troops/cannon-hit.png'
+import cannonEvolution from './art/troops/cannon-evolution.png'
+import cannonEvolutionHit from './art/troops/cannon-evolution-hit.png'
+import cannonCart from './art/troops/cannon-cart.png'
+import cannonCartHit from './art/troops/cannon-cart-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -189,6 +195,23 @@ const troops: Troop[] = [
       base: { idle: bomber, hit: bomberHit },
       evolution: { idle: bomberEvolution, hit: bomberEvolutionHit },
     },
+  },
+  {
+    id: 'cannon',
+    name: 'Cannon',
+    color: '#586895',
+    elixir: 3,
+    art: {
+      base: { idle: cannon, hit: cannonHit },
+      evolution: { idle: cannonEvolution, hit: cannonEvolutionHit },
+    },
+  },
+  {
+    id: 'cannon-cart',
+    name: 'Cannon Cart',
+    color: '#9a683e',
+    elixir: 5,
+    art: { base: { idle: cannonCart, hit: cannonCartHit } },
   },
 ]
 
