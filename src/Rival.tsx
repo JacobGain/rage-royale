@@ -22,6 +22,8 @@ import barbariansHit from './art/troops/barbarians-hit.png'
 import barbariansEvolution from './art/troops/barbarians-evolution.png'
 import barbariansEvolutionHit from './art/troops/barbarians-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
+import { TroopSort } from './TroopSort'
+import type { TroopOrder } from './TroopSort'
 
 const comboWindow = 600
 const comboTiers = [
@@ -43,6 +45,7 @@ type Troop = {
   id: string
   name: string
   color: string
+  elixir: number
   art: Record<'base', Sprite> & Partial<Record<Variant, Sprite>>
 }
 
@@ -51,6 +54,7 @@ const troops: Troop[] = [
     id: 'archers',
     name: 'Archers',
     color: '#ce5287',
+    elixir: 3,
     art: {
       base: { idle: archers, hit: archersHit },
       evolution: { idle: archersEvolution, hit: archersEvolutionHit },
@@ -60,6 +64,7 @@ const troops: Troop[] = [
     id: 'archer-queen',
     name: 'Archer Queen',
     color: '#74569a',
+    elixir: 5,
     art: {
       base: { idle: archerQueen, hit: archerQueenHit },
       evolution: { idle: archerQueenEvolution, hit: archerQueenEvolutionHit },
@@ -69,6 +74,7 @@ const troops: Troop[] = [
     id: 'baby-dragon',
     name: 'Baby Dragon',
     color: '#68a449',
+    elixir: 4,
     art: {
       base: { idle: babyDragon, hit: babyDragonHit },
       evolution: { idle: babyDragonEvolution, hit: babyDragonEvolutionHit },
@@ -78,6 +84,7 @@ const troops: Troop[] = [
     id: 'balloon',
     name: 'Balloon',
     color: '#bf5252',
+    elixir: 5,
     art: {
       base: { idle: balloon, hit: balloonHit },
       hero: { idle: balloonHero, hit: balloonHeroHit },
@@ -87,12 +94,14 @@ const troops: Troop[] = [
     id: 'bandit',
     name: 'Bandit',
     color: '#43654c',
+    elixir: 3,
     art: { base: { idle: bandit, hit: banditHit } },
   },
   {
     id: 'barbarians',
     name: 'Barbarians',
     color: '#d8a441',
+    elixir: 5,
     art: {
       base: { idle: barbarians, hit: barbariansHit },
       evolution: { idle: barbariansEvolution, hit: barbariansEvolutionHit },
@@ -110,6 +119,7 @@ export function Rival() {
   const [troop, setTroop] = useState(troops[0])
   const [variant, setVariant] = useState<Variant>('base')
   const [query, setQuery] = useState('')
+  const [order, setOrder] = useState<TroopOrder>('ascending')
   const [reaction, setReaction] = useState({ count: 0, combo: 0, showHit: false })
   const [loadedHit, setLoadedHit] = useState<string>()
   const [combo, setCombo] = useState(0)
@@ -126,6 +136,8 @@ export function Rival() {
     const name = normalizeSearch(entry.name)
     return terms.every((term) => name.includes(term))
   })
+  if (order === 'descending') visibleTroops.reverse()
+  if (order === 'elixir') visibleTroops.sort((left, right) => left.elixir - right.elixir)
   const hitFromKey = useEffectEvent(hit)
 
   useEffect(() => {
@@ -139,6 +151,7 @@ export function Rival() {
       if (focused instanceof HTMLElement) {
         if (focused.isContentEditable || focused.matches('textarea, select, input:not([type="radio"])')) return
         if (event.key === 'Enter' && focused.closest('a[href]')) return
+        if ((event.key === 'Enter' || event.key === ' ') && focused.matches('summary, button:not(.target)')) return
         if (event.key === ' ' && focused.matches('input[type="radio"]')) return
       }
 
@@ -210,23 +223,29 @@ export function Rival() {
                   resetCombo()
                 }}
               />
-              <span className="troop-tile">{variantLabels[key]}</span>
+              <span className="troop-tile bevel">{variantLabels[key]}</span>
             </label>
           ))}
         </div>
-        <label className="sr-only" htmlFor="troop-search">Search troops</label>
-        <input
-          className="troop-search"
-          id="troop-search"
-          type="search"
-          placeholder="Search troops"
-          autoComplete="off"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value)
+        <div className="troop-search-row">
+          <label className="sr-only" htmlFor="troop-search">Search troops</label>
+          <input
+            className="troop-search"
+            id="troop-search"
+            type="search"
+            placeholder="Search"
+            autoComplete="off"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              troopGrid.current?.scrollTo(0, 0)
+            }}
+          />
+          <TroopSort value={order} onChange={(next) => {
+            setOrder(next)
             troopGrid.current?.scrollTo(0, 0)
-          }}
-        />
+          }} />
+        </div>
         <div className="troop-grid" ref={troopGrid} role="radiogroup" aria-labelledby="troop-picker-title">
           {visibleTroops.map((entry) => (
             <label className="troop-option" key={entry.id}>
@@ -238,9 +257,10 @@ export function Rival() {
                 checked={troop.id === entry.id}
                 onChange={() => selectTroop(entry)}
               />
-              <span className="troop-tile">
+              <span className="troop-tile bevel">
                 <span className="troop-swatch" style={{ backgroundColor: entry.color }} aria-hidden="true" />
                 {entry.name}
+                {order === 'elixir' && <span className="troop-elixir">{entry.elixir} elixir</span>}
               </span>
             </label>
           ))}

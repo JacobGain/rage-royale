@@ -8,6 +8,8 @@ Pick a troop and tap, click, or press keys to hit its training dummy. Play conti
 2. Chain hits less than 600 ms apart to build a combo. The arena shows the combo and its timing bar, with stronger feedback at each milestone through 256×.
 3. Where hit art is available, the arena shows a brief hit frame during recoil and then returns to idle. With reduced motion enabled, the pose and counter provide the feedback. [Troop art guide](troop-art-guide.md)
 
+The sort button offers A–Z, Z–A, and elixir cost from lowest to highest. Equal-cost troops stay in alphabetical order. [Card cost reference](https://liquipedia.net/clashroyale/Portal%3ACards)
+
 The stats panel shows **Today**, **This week**, and **Lifetime**. Each successful activation counts once. The totals are personal records.
 
 ## 3 Crown Simulator
