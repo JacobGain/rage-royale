@@ -91,6 +91,10 @@ import firecracker from './art/troops/firecracker.png'
 import firecrackerHit from './art/troops/firecracker-hit.png'
 import firecrackerEvolution from './art/troops/firecracker-evolution.png'
 import firecrackerEvolutionHit from './art/troops/firecracker-evolution-hit.png'
+import fisherman from './art/troops/fisherman.png'
+import fishermanHit from './art/troops/fisherman-hit.png'
+import flyingMachine from './art/troops/flying-machine.png'
+import flyingMachineHit from './art/troops/flying-machine-hit.png'
 import furnace from './art/troops/furnace.png'
 import furnaceHit from './art/troops/furnace-hit.png'
 import furnaceEvolution from './art/troops/furnace-evolution.png'
@@ -369,6 +373,20 @@ const troops: Troop[] = [
       base: { idle: firecracker, hit: firecrackerHit },
       evolution: { idle: firecrackerEvolution, hit: firecrackerEvolutionHit },
     },
+  },
+  {
+    id: 'fisherman',
+    name: 'Fisherman',
+    color: '#367da8',
+    elixir: 3,
+    art: { base: { idle: fisherman, hit: fishermanHit } },
+  },
+  {
+    id: 'flying-machine',
+    name: 'Flying Machine',
+    color: '#986b46',
+    elixir: 4,
+    art: { base: { idle: flyingMachine, hit: flyingMachineHit } },
   },
   {
     id: 'furnace',
