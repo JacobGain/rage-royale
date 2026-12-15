@@ -85,6 +85,16 @@ import executioner from './art/troops/executioner.png'
 import executionerHit from './art/troops/executioner-hit.png'
 import executionerEvolution from './art/troops/executioner-evolution.png'
 import executionerEvolutionHit from './art/troops/executioner-evolution-hit.png'
+import fireSpirit from './art/troops/fire-spirit.png'
+import fireSpiritHit from './art/troops/fire-spirit-hit.png'
+import firecracker from './art/troops/firecracker.png'
+import firecrackerHit from './art/troops/firecracker-hit.png'
+import firecrackerEvolution from './art/troops/firecracker-evolution.png'
+import firecrackerEvolutionHit from './art/troops/firecracker-evolution-hit.png'
+import furnace from './art/troops/furnace.png'
+import furnaceHit from './art/troops/furnace-hit.png'
+import furnaceEvolution from './art/troops/furnace-evolution.png'
+import furnaceEvolutionHit from './art/troops/furnace-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -341,6 +351,33 @@ const troops: Troop[] = [
     art: {
       base: { idle: executioner, hit: executionerHit },
       evolution: { idle: executionerEvolution, hit: executionerEvolutionHit },
+    },
+  },
+  {
+    id: 'fire-spirit',
+    name: 'Fire Spirit',
+    color: '#de6e31',
+    elixir: 1,
+    art: { base: { idle: fireSpirit, hit: fireSpiritHit } },
+  },
+  {
+    id: 'firecracker',
+    name: 'Firecracker',
+    color: '#ba478f',
+    elixir: 3,
+    art: {
+      base: { idle: firecracker, hit: firecrackerHit },
+      evolution: { idle: firecrackerEvolution, hit: firecrackerEvolutionHit },
+    },
+  },
+  {
+    id: 'furnace',
+    name: 'Furnace',
+    color: '#a45d43',
+    elixir: 4,
+    art: {
+      base: { idle: furnace, hit: furnaceHit },
+      evolution: { idle: furnaceEvolution, hit: furnaceEvolutionHit },
     },
   },
 ]
