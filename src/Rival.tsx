@@ -65,6 +65,16 @@ import electroDragon from './art/troops/electro-dragon.png'
 import electroDragonHit from './art/troops/electro-dragon-hit.png'
 import electroDragonEvolution from './art/troops/electro-dragon-evolution.png'
 import electroDragonEvolutionHit from './art/troops/electro-dragon-evolution-hit.png'
+import electroGiant from './art/troops/electro-giant.png'
+import electroGiantHit from './art/troops/electro-giant-hit.png'
+import electroGiantEvolution from './art/troops/electro-giant-evolution.png'
+import electroGiantEvolutionHit from './art/troops/electro-giant-evolution-hit.png'
+import electroSpirit from './art/troops/electro-spirit.png'
+import electroSpiritHit from './art/troops/electro-spirit-hit.png'
+import electroWizard from './art/troops/electro-wizard.png'
+import electroWizardHit from './art/troops/electro-wizard-hit.png'
+import electroWizardHero from './art/troops/electro-wizard-hero.png'
+import electroWizardHeroHit from './art/troops/electro-wizard-hero-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -267,6 +277,33 @@ const troops: Troop[] = [
     art: {
       base: { idle: electroDragon, hit: electroDragonHit },
       evolution: { idle: electroDragonEvolution, hit: electroDragonEvolutionHit },
+    },
+  },
+  {
+    id: 'electro-giant',
+    name: 'Electro Giant',
+    color: '#5067a2',
+    elixir: 7,
+    art: {
+      base: { idle: electroGiant, hit: electroGiantHit },
+      evolution: { idle: electroGiantEvolution, hit: electroGiantEvolutionHit },
+    },
+  },
+  {
+    id: 'electro-spirit',
+    name: 'Electro Spirit',
+    color: '#7353cf',
+    elixir: 1,
+    art: { base: { idle: electroSpirit, hit: electroSpiritHit } },
+  },
+  {
+    id: 'electro-wizard',
+    name: 'Electro Wizard',
+    color: '#377abe',
+    elixir: 4,
+    art: {
+      base: { idle: electroWizard, hit: electroWizardHit },
+      hero: { idle: electroWizardHero, hit: electroWizardHeroHit },
     },
   },
 ]
