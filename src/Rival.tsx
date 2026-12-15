@@ -75,6 +75,16 @@ import electroWizard from './art/troops/electro-wizard.png'
 import electroWizardHit from './art/troops/electro-wizard-hit.png'
 import electroWizardHero from './art/troops/electro-wizard-hero.png'
 import electroWizardHeroHit from './art/troops/electro-wizard-hero-hit.png'
+import eliteBarbarians from './art/troops/elite-barbarians.png'
+import eliteBarbariansHit from './art/troops/elite-barbarians-hit.png'
+import eliteBarbariansEvolution from './art/troops/elite-barbarians-evolution.png'
+import eliteBarbariansEvolutionHit from './art/troops/elite-barbarians-evolution-hit.png'
+import elixirGolem from './art/troops/elixir-golem.png'
+import elixirGolemHit from './art/troops/elixir-golem-hit.png'
+import executioner from './art/troops/executioner.png'
+import executionerHit from './art/troops/executioner-hit.png'
+import executionerEvolution from './art/troops/executioner-evolution.png'
+import executionerEvolutionHit from './art/troops/executioner-evolution-hit.png'
 import { readTotals, recordHit } from './hit-records'
 import { TroopSort } from './TroopSort'
 import type { TroopOrder } from './TroopSort'
@@ -304,6 +314,33 @@ const troops: Troop[] = [
     art: {
       base: { idle: electroWizard, hit: electroWizardHit },
       hero: { idle: electroWizardHero, hit: electroWizardHeroHit },
+    },
+  },
+  {
+    id: 'elite-barbarians',
+    name: 'Elite Barbarians',
+    color: '#a97741',
+    elixir: 6,
+    art: {
+      base: { idle: eliteBarbarians, hit: eliteBarbariansHit },
+      evolution: { idle: eliteBarbariansEvolution, hit: eliteBarbariansEvolutionHit },
+    },
+  },
+  {
+    id: 'elixir-golem',
+    name: 'Elixir Golem',
+    color: '#a13bd0',
+    elixir: 3,
+    art: { base: { idle: elixirGolem, hit: elixirGolemHit } },
+  },
+  {
+    id: 'executioner',
+    name: 'Executioner',
+    color: '#635692',
+    elixir: 5,
+    art: {
+      base: { idle: executioner, hit: executionerHit },
+      evolution: { idle: executionerEvolution, hit: executionerEvolutionHit },
     },
   },
 ]
