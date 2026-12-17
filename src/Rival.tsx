@@ -107,6 +107,14 @@ import giantHero from './art/troops/giant-hero.png'
 import giantHeroHit from './art/troops/giant-hero-hit.png'
 import giantSkeleton from './art/troops/giant-skeleton.png'
 import giantSkeletonHit from './art/troops/giant-skeleton-hit.png'
+import goblinBarrel from './art/troops/goblin-barrel.png'
+import goblinBarrelHit from './art/troops/goblin-barrel-hit.png'
+import goblinBarrelEvolution from './art/troops/goblin-barrel-evolution.png'
+import goblinBarrelEvolutionHit from './art/troops/goblin-barrel-evolution-hit.png'
+import goblinCage from './art/troops/goblin-cage.png'
+import goblinCageHit from './art/troops/goblin-cage-hit.png'
+import goblinCageEvolution from './art/troops/goblin-cage-evolution.png'
+import goblinCageEvolutionHit from './art/troops/goblin-cage-evolution-hit.png'
 import goblinGiant from './art/troops/goblin-giant.png'
 import goblinGiantHit from './art/troops/goblin-giant-hit.png'
 import goblinGiantEvolution from './art/troops/goblin-giant-evolution.png'
@@ -427,6 +435,26 @@ const troops: Troop[] = [
     color: '#68788c',
     elixir: 6,
     art: { base: { idle: giantSkeleton, hit: giantSkeletonHit } },
+  },
+  {
+    id: 'goblin-barrel',
+    name: 'Goblin Barrel',
+    color: '#98613b',
+    elixir: 3,
+    art: {
+      base: { idle: goblinBarrel, hit: goblinBarrelHit },
+      evolution: { idle: goblinBarrelEvolution, hit: goblinBarrelEvolutionHit },
+    },
+  },
+  {
+    id: 'goblin-cage',
+    name: 'Goblin Cage',
+    color: '#788253',
+    elixir: 4,
+    art: {
+      base: { idle: goblinCage, hit: goblinCageHit },
+      evolution: { idle: goblinCageEvolution, hit: goblinCageEvolutionHit },
+    },
   },
   {
     id: 'goblin-giant',
