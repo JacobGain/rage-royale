@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Giant in Base, Evolution, and Hero, Giant Skeleton in Base, and Goblin Barrel, Goblin Cage, and Goblin Giant in Base and Evolution. Each variant has its own idle and hit sprites.
 - Added 11 Hit a Troop targets with their own idle and hit sprites. Electro Giant, Elite Barbarians, Executioner, Firecracker, and Furnace have Base and Evolution variants. Electro Wizard has Base and Hero variants. Electro Spirit, Elixir Golem, Fire Spirit, Fisherman, and Flying Machine join the Base roster.
 - Selected Tap a Rival and Three-Crown Studio for the first playable release.
 - Added the web MVP plan, mode designs, and privacy draft.
